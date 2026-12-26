@@ -1,0 +1,19 @@
+# File sampah OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+Microsoft/
+
+# File upload sementara (kecuali .htaccess dan .gitkeep)
+public/uploads/produk/*
+!public/uploads/produk/.htaccess
+!public/uploads/produk/.gitkeep
+
+public/uploads/avatars/*
+!public/uploads/avatars/.htaccess
+!public/uploads/avatars/.gitkeep
+
+storage/dokumen/*
+!storage/dokumen/.htaccess
+!storage/dokumen/.gitkeep

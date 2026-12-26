@@ -1,6 +1,7 @@
 <?php
 namespace App\Controllers;
 
+use App\Core\AuthMiddleware;
 use App\Core\Controller;
 use App\Models\Kategori;
 
@@ -12,6 +13,7 @@ class KategoriController extends Controller {
     }
 
     public function index() {
+        AuthMiddleware::requireWebAuth();
         $daftarKategori = $this->kategoriModel->getAll();
         $this->view('kategori/index', [
             'daftarKategori' => $daftarKategori,
@@ -21,6 +23,7 @@ class KategoriController extends Controller {
     }
 
     public function store() {
+        AuthMiddleware::requireWebAuth();
         $nama = trim($_POST['nama_kategori'] ?? '');
         $ket  = trim($_POST['keterangan'] ?? '');
 

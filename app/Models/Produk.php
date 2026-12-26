@@ -13,8 +13,8 @@ class Produk {
 
     // Ambil semua data produk dengan join ke kategori
     public function getAll($keyword = null) {
-        $sql = "SELECT p.*, k.nama_kategori 
-                FROM produk p 
+        $sql = "SELECT p.*, k.nama_kategori
+                FROM produk p
                 JOIN kategori k ON p.kategori_id = k.id";
 
         if (!empty($keyword)) {
@@ -40,34 +40,40 @@ class Produk {
     }
 
     public function tambah($data) {
-        $sql = "INSERT INTO produk (kategori_id, nama_produk, harga, stok, deskripsi) 
-                VALUES (:kategori_id, :nama_produk, :harga, :stok, :deskripsi)";
+        $sql = "INSERT INTO produk (kategori_id, nama_produk, harga, stok, deskripsi, gambar, dokumen_file)
+                VALUES (:kategori_id, :nama_produk, :harga, :stok, :deskripsi, :gambar, :dokumen_file)";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
-            ':kategori_id' => $data['kategori_id'],
-            ':nama_produk' => $data['nama_produk'],
-            ':harga'       => $data['harga'],
-            ':stok'        => $data['stok'],
-            ':deskripsi'   => $data['deskripsi']
+            ':kategori_id'  => $data['kategori_id'],
+            ':nama_produk'  => $data['nama_produk'],
+            ':harga'        => $data['harga'],
+            ':stok'         => $data['stok'],
+            ':deskripsi'    => $data['deskripsi'],
+            ':gambar'       => $data['gambar'] ?? null,
+            ':dokumen_file' => $data['dokumen_file'] ?? null
         ]);
     }
 
     public function update($id, $data) {
-        $sql = "UPDATE produk 
+        $sql = "UPDATE produk
                 SET kategori_id = :kategori_id,
                     nama_produk = :nama_produk,
                     harga = :harga,
                     stok = :stok,
-                    deskripsi = :deskripsi 
+                    deskripsi = :deskripsi,
+                    gambar = :gambar,
+                    dokumen_file = :dokumen_file
                 WHERE id = :id";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
-            ':id'          => $id,
-            ':kategori_id' => $data['kategori_id'],
-            ':nama_produk' => $data['nama_produk'],
-            ':harga'       => $data['harga'],
-            ':stok'        => $data['stok'],
-            ':deskripsi'   => $data['deskripsi']
+            ':id'           => $id,
+            ':kategori_id'  => $data['kategori_id'],
+            ':nama_produk'  => $data['nama_produk'],
+            ':harga'        => $data['harga'],
+            ':stok'         => $data['stok'],
+            ':deskripsi'    => $data['deskripsi'],
+            ':gambar'       => $data['gambar'] ?? null,
+            ':dokumen_file' => $data['dokumen_file'] ?? null
         ]);
     }
 
